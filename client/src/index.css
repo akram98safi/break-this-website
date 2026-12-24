@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #fafafa;
+    color: #111111;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* =====================================================================
+   Nested Chaos Architecture
+   ---------------------------------------------------------------------
+   Layer 1 (.chaos-layer-filter): background + Deep Fry + Unreadable Font
+   Layer 2 (.chaos-layer-rotate): Upside Down rotation
+   Layer 3 (.chaos-layer-shake):  Earthquake keyframes
+   Separating these avoids CSS transform conflicts between rotate() and
+   keyframed translate() animations. Safe modals & docks sit OUTSIDE.
+   ===================================================================== */
+
+.chaos-layer-filter {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #fafafa;
+  color: #111111;
+  transition: filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter;
+}
+
+.chaos-layer-rotate {
+  min-height: 100vh;
+  width: 100%;
+  transform-origin: center center;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.chaos-layer-shake {
+  min-height: 100vh;
+  width: 100%;
+  will-change: transform;
+}
+
+/* --- Upside Down --- */
+.chaos-upside-down-1 {
+  transform: rotate(180deg);
+}
+.chaos-upside-down-2 {
+  transform: rotate(182deg);
+}
+.chaos-upside-down-3 {
+  transform: rotate(177.5deg);
+}
+
+/* --- Earthquake --- */
+@keyframes earthquake-mild {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+  25% { transform: translate(3px, -2px) rotate(0.3deg); }
+  37% { transform: translate(-2px, -3px) rotate(0.2deg); }
+  50% { transform: translate(4px, 1px) rotate(-0.2deg); }
+  62% { transform: translate(-3px, 2px) rotate(0.3deg); }
+  75% { transform: translate(2px, -2px) rotate(-0.25deg); }
+  87% { transform: translate(-2px, 1px) rotate(0.15deg); }
+}
+
+@keyframes earthquake-medium {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-7px, 4px) rotate(-0.8deg); }
+  20% { transform: translate(8px, -5px) rotate(0.7deg); }
+  30% { transform: translate(-6px, -6px) rotate(0.6deg); }
+  40% { transform: translate(7px, 5px) rotate(-0.7deg); }
+  50% { transform: translate(-8px, -3px) rotate(0.8deg); }
+  60% { transform: translate(6px, 6px) rotate(-0.5deg); }
+  70% { transform: translate(-5px, 4px) rotate(0.4deg); }
+  80% { transform: translate(7px, -4px) rotate(-0.6deg); }
+  90% { transform: translate(-4px, -2px) rotate(0.3deg); }
+}
+
+@keyframes earthquake-extreme {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-12px, 7px) rotate(-1.3deg); }
+  20% { transform: translate(13px, -8px) rotate(1.2deg); }
+  30% { transform: translate(-10px, -9px) rotate(1deg); }
+  40% { transform: translate(12px, 7px) rotate(-1.1deg); }
+  50% { transform: translate(-11px, 6px) rotate(1.3deg); }
+  60% { transform: translate(10px, -8px) rotate(-0.9deg); }
+  70% { transform: translate(-13px, 3px) rotate(0.8deg); }
+  80% { transform: translate(9px, 9px) rotate(-1.2deg); }
+  90% { transform: translate(-7px, -6px) rotate(0.7deg); }
+}
+
+.chaos-earthquake-1 {
+  animation: earthquake-mild 0.48s linear infinite;
+}
+.chaos-earthquake-2 {
+  animation: earthquake-medium 0.34s linear infinite;
+}
+.chaos-earthquake-3 {
+  animation: earthquake-extreme 0.24s linear infinite;
+}
+
+/* --- Invert Colors / Deep Fry --- */
+@keyframes deep-fry-cycle {
+  0% {
+    filter: invert(1) contrast(200%) saturate(260%) hue-rotate(0deg);
+  }
+  50% {
+    filter: invert(1) contrast(240%) saturate(320%) hue-rotate(180deg);
+  }
+  100% {
+    filter: invert(1) contrast(200%) saturate(260%) hue-rotate(360deg);
+  }
+}
+
+.chaos-deep-fry-1 {
+  filter: invert(1) contrast(200%) saturate(240%) hue-rotate(120deg);
+}
+
+.chaos-deep-fry-2 {
+  animation: deep-fry-cycle 4.5s linear infinite;
+}
+
+/* --- Unreadable Font --- */
+.chaos-unreadable-1,
+.chaos-unreadable-1 * {
+  font-family: 'Rubik Glitch', 'Libre Barcode 39 Text', 'Wingdings', 'Webdings', fantasy !important;
+  letter-spacing: 0.08em !important;
+  text-shadow: 1.5px 0 rgba(255, 0, 80, 0.45), -1.5px 0 rgba(0, 220, 255, 0.45);
+}
+
+.chaos-unreadable-2,
+.chaos-unreadable-2 * {
+  font-family: 'Wingdings', 'Webdings', 'Libre Barcode 39 Text', 'Rubik Glitch', fantasy !important;
+  letter-spacing: 0.16em !important;
+  text-shadow: 2.5px 0 rgba(255, 0, 60, 0.65), -2.5px 0 rgba(0, 255, 190, 0.65);
+  font-style: oblique 12deg;
+}
+
+/* --- Reduce Motion Overrides --- */
+.reduce-motion .chaos-earthquake-1,
+.reduce-motion .chaos-earthquake-2,
+.reduce-motion .chaos-earthquake-3 {
+  animation: none !important;
+}
+
+.reduce-motion .chaos-deep-fry-2 {
+  animation: none !important;
+  filter: invert(1) contrast(175%) saturate(180%) hue-rotate(110deg);
+}
+
+.reduce-motion .chaos-layer-rotate,
+.reduce-motion .chaos-layer-filter {
+  transition-duration: 120ms !important;
+}
+
+/* --- Live Chaos Feed Ticker --- */
+@keyframes feed-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feed-item-enter {
+  animation: feed-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Duck Quack Click Pop --- */
+@keyframes quack-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.7) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1.08) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -155%) scale(0.95) rotate(-4deg);
+  }
+}
+
+.quack-pop-anim {
+  animation: quack-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- 3-Second Nuclear Wipe & Save Animation --- */
+@keyframes nuke-flash {
+  0% {
+    opacity: 0;
+    background-color: rgba(245, 158, 11, 0);
+  }
+  14% {
+    opacity: 1;
+    background-color: rgba(245, 158, 11, 0.28);
+  }
+  30% {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 1);
+  }
+  58% {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.98);
+  }
+  100% {
+    opacity: 0;
+    background-color: rgba(250, 250, 250, 0);
+  }
+}
+
+@keyframes nuke-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(3.6);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+@keyframes nuke-text {
+  0%, 10% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  26%, 68% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.nuke-flash-overlay {
+  animation: nuke-flash 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nuke-shockwave {
+  animation: nuke-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nuke-caption {
+  animation: nuke-text 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nuke-reduced-fade {
+  0% { opacity: 0; }
+  20%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.nuke-flash-reduced {
+  background-color: rgba(250, 250, 250, 0.96);
+  animation: nuke-reduced-fade 2.6s ease both;
+}
+
+/* --- Subtle Savior Sheen --- */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.online-dot-pulse {
+  animation: pulse-dot 2s ease-in-out infinite;
+}

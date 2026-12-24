@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: break-this-website-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false # Set to your Vercel URL, e.g. https://break-this-website.vercel.app
+      - key: PUBLIC_CLIENT_URL
+        sync: false # Set to your Vercel URL
+      - key: PUBLIC_API_URL
+        sync: false # Set to your Render URL, e.g. https://break-this-website-server.onrender.com
+      - key: ALLOW_DEV_SIMULATION
+        value: "false" # Set to "true" only if you intentionally want public demo simulation
+      - key: ENABLE_JSON_PERSISTENCE
+        value: "true"
+      - key: PAYMENT_PROVIDER
+        value: "oxapay" # mock | oxapay | cryptomus
+      - key: OXAPAY_MERCHANT_API_KEY
+        sync: false
+      - key: CRYPTOMUS_MERCHANT_ID
+        sync: false
+      - key: CRYPTOMUS_API_KEY
+        sync: false
